@@ -1,0 +1,6 @@
+{
+  "_comment": "Maps a vault project folder (Projects/<name>) to its real code repo on disk. The vault holds notes; the code lives elsewhere. Anything not listed here simply shows no git info.",
+  "repos": {
+    "My Project": "C:/path/to/my-project"
+  }
+}

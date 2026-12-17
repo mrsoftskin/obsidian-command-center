@@ -1,0 +1,589 @@
+/* ============================================================================
+   Command Center — tablet view
+   A read-only, glanceable rendering of the dashboard data for an iPad standing
+   next to the desk. Shares the plugin's fixed dark palette (styles.css) so the
+   two screens read as one system, but everything is scaled up: this is meant to
+   be legible from arm's length and across the desk, not leaned into.
+   ========================================================================== */
+
+:root {
+  --cc-bg: #0a0d13;
+  --cc-bg-2: #0e131c;
+  --cc-surface: #121926;
+  --cc-surface-2: #172032;
+  --cc-line: rgba(255, 255, 255, 0.08);
+  --cc-line-strong: rgba(255, 255, 255, 0.14);
+
+  --cc-text: #eef2f8;
+  --cc-text-2: #a9b3c4;
+  --cc-muted: #8a94a6;
+
+  --cc-accent: #4c8dff;
+  --cc-accent-soft: rgba(76, 141, 255, 0.14);
+  --cc-cyan: #35d6c6;
+
+  --cc-good: #24c04a;
+  --cc-warn: #fab219;
+  --cc-bad: #ef5350;
+  --cc-idle: #6b7688;
+
+  --cc-radius: 16px;
+  --cc-radius-sm: 10px;
+  --cc-gap: 14px;
+
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: var(--cc-bg);
+  color: var(--cc-text);
+  font-family: system-ui, -apple-system, "SF Pro Text", "Segoe UI", sans-serif;
+  -webkit-text-size-adjust: 100%;
+  /* Ambient display, not a document: kill the rubber-band scroll, the grey tap
+     flash, and long-press text selection so it behaves like an appliance. */
+  overscroll-behavior: none;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.cc-boot {
+  display: grid;
+  place-items: center;
+  height: 100vh;
+  color: var(--cc-muted);
+  font-size: 18px;
+}
+
+/* --- shell ---------------------------------------------------------------- */
+
+.t-root {
+  /* Hard-capped to the viewport, not min-height. An ambient display must never
+     have content below the fold — nobody is going to walk over and scroll it.
+     Panels absorb their own overflow instead (.is-scroll). */
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: var(--cc-gap);
+  /* viewport-fit=cover means the page runs under the rounded corners and the
+     home indicator when launched standalone; inset it back out. */
+  padding: calc(env(safe-area-inset-top, 0px) + 18px) calc(env(safe-area-inset-right, 0px) + 20px)
+    calc(env(safe-area-inset-bottom, 0px) + 18px) calc(env(safe-area-inset-left, 0px) + 20px);
+  background: radial-gradient(120% 90% at 50% 0%, var(--cc-bg-2) 0%, var(--cc-bg) 60%);
+  transition: opacity 220ms ease;
+}
+
+/* The desktop went to sleep or Wi-Fi dropped. Dim rather than blank: the last
+   good numbers are still the best answer on screen, they just aren't live. */
+.t-root.is-offline {
+  opacity: 0.55;
+}
+
+/* --- top bar -------------------------------------------------------------- */
+
+.t-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.t-clock {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+}
+
+.t-time {
+  font-size: clamp(30px, 4.6vw, 46px);
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.t-date {
+  font-size: clamp(13px, 1.7vw, 18px);
+  color: var(--cc-text-2);
+}
+
+.t-conn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--cc-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.t-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--cc-idle);
+}
+.t-conn.is-on .t-dot {
+  background: var(--cc-good);
+  box-shadow: 0 0 0 4px rgba(36, 192, 74, 0.16);
+}
+.t-conn.is-off .t-dot {
+  background: var(--cc-bad);
+  box-shadow: 0 0 0 4px rgba(239, 83, 80, 0.16);
+}
+
+/* --- scorecard strip ------------------------------------------------------ */
+
+.t-score {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 10px;
+}
+
+.t-score-tile {
+  background: var(--cc-surface);
+  border: 1px solid var(--cc-line);
+  border-left: 3px solid var(--cc-idle);
+  border-radius: var(--cc-radius-sm);
+  padding: 10px 14px;
+}
+
+.t-score-v {
+  font-size: clamp(20px, 2.6vw, 28px);
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+
+.t-score-l {
+  font-size: 12px;
+  color: var(--cc-muted);
+  margin-top: 2px;
+}
+
+.t-tone-good {
+  border-left-color: var(--cc-good);
+}
+.t-tone-warn {
+  border-left-color: var(--cc-warn);
+}
+.t-tone-bad {
+  border-left-color: var(--cc-bad);
+}
+.t-tone-idle {
+  border-left-color: var(--cc-idle);
+}
+.t-tone-default {
+  border-left-color: var(--cc-accent);
+}
+
+/* --- grid ----------------------------------------------------------------- */
+
+.t-grid {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  gap: var(--cc-gap);
+  grid-template-columns: 1fr;
+  /* Portrait: usage on top, queue + breakdown below with the larger share.
+     Both rows are explicitly flexible — an `auto` row takes its full natural
+     height and starves its neighbour, which clips the queue's first item in
+     half. Every row here is bounded, and panels absorb the overflow. */
+  grid-template-rows: minmax(0, 1fr) minmax(0, 1.35fr);
+}
+
+.t-col {
+  display: grid;
+  gap: var(--cc-gap);
+  min-height: 0;
+  grid-template-rows: 1fr 1fr;
+}
+
+/* Landscape iPad (and anything wider): usage takes the left, the queue and the
+   breakdown stack on the right. Portrait keeps the single column above. */
+/* Landscape iPad (and anything wider): usage takes the left and gets the full
+   column height for a tall chart; the queue and the breakdown split the right. */
+@media (min-width: 900px) {
+  .t-grid {
+    grid-template-columns: 1.3fr 1fr;
+    grid-template-rows: minmax(0, 1fr);
+  }
+}
+
+/* --- panels --------------------------------------------------------------- */
+
+.t-panel {
+  position: relative;
+  background: var(--cc-surface);
+  border: 1px solid var(--cc-line);
+  border-radius: var(--cc-radius);
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* A list cut off by the panel edge otherwise reads as a rendering bug. Fading
+   the last few pixels makes it read as "there is more below" instead — which
+   there is, and a swipe gets to it. */
+.t-panel.is-scroll::after {
+  content: "";
+  position: absolute;
+  left: 1px;
+  right: 1px;
+  bottom: 0;
+  height: 34px;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(18, 25, 38, 0) 0%, var(--cc-surface) 88%);
+}
+
+.t-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 14px 18px 10px;
+  border-bottom: 1px solid var(--cc-line);
+}
+
+.t-panel-head h2 {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cc-text-2);
+}
+
+.t-panel-body {
+  padding: 16px 18px;
+  min-height: 0;
+}
+
+.t-panel.is-scroll .t-panel-body {
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* A filling panel hands its leftover height to its last child (the chart), so
+   a tall panel grows the bars instead of leaving a dead gap under them. */
+.t-panel.is-fill .t-panel-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.t-panel.is-fill .t-chart-wrap {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.t-panel.is-fill .t-chart {
+  flex: 1;
+  min-height: 90px;
+  height: auto;
+}
+
+.t-chip {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--cc-accent-soft);
+  color: var(--cc-accent);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.t-chip.is-warn {
+  background: rgba(250, 178, 25, 0.15);
+  color: var(--cc-warn);
+}
+.t-chip-sm {
+  font-size: 11px;
+  padding: 2px 7px;
+  background: var(--cc-surface-2);
+  color: var(--cc-text-2);
+}
+
+.t-empty {
+  color: var(--cc-muted);
+  font-size: 14px;
+  padding: 8px 0;
+}
+
+/* --- usage KPIs ----------------------------------------------------------- */
+
+/* Two up on a phone/portrait, four across once there is room. Explicit rather
+   than auto-fit so the row can never leave one tile dangling on its own line. */
+.t-kpis {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-bottom: 18px;
+  flex: none;
+}
+
+@media (min-width: 760px) {
+  .t-kpis {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.t-kpi {
+  background: var(--cc-surface-2);
+  border-radius: var(--cc-radius-sm);
+  padding: 12px 14px;
+}
+
+.t-kpi-v {
+  font-size: clamp(26px, 3.4vw, 40px);
+  font-weight: 680;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+}
+
+.t-kpi-l {
+  font-size: 12px;
+  color: var(--cc-text-2);
+  margin-top: 6px;
+}
+
+.t-kpi-s {
+  font-size: 11px;
+  color: var(--cc-muted);
+  margin-top: 1px;
+}
+
+/* --- daily chart ---------------------------------------------------------- */
+
+.t-chart-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--cc-muted);
+  margin-bottom: 8px;
+  flex: none;
+}
+
+.t-chart-peak {
+  white-space: nowrap;
+}
+.t-sep {
+  opacity: 0.4;
+  margin: 0 2px;
+}
+
+.t-chart {
+  display: flex;
+  align-items: flex-end;
+  gap: 5px;
+  height: clamp(120px, 20vh, 200px);
+}
+
+.t-bar-slot {
+  flex: 1;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* Rendered for every bar (as an empty string for all but today) so the bars
+   share one baseline instead of today's being shorter by a label's height. */
+.t-bar-val {
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--cc-muted);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  margin-bottom: 4px;
+  white-space: nowrap;
+  flex: none;
+}
+
+.t-bar-track {
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+  min-height: 0;
+}
+
+.t-bar {
+  width: 100%;
+  border-radius: 4px 4px 2px 2px;
+  background: linear-gradient(180deg, var(--cc-accent) 0%, rgba(76, 141, 255, 0.45) 100%);
+}
+
+.t-bar-slot.is-today .t-bar {
+  background: linear-gradient(180deg, var(--cc-cyan) 0%, rgba(53, 214, 198, 0.45) 100%);
+}
+.t-bar-slot.is-today .t-bar-val {
+  color: var(--cc-cyan);
+}
+
+.t-bar-lab {
+  font-size: 10px;
+  color: var(--cc-muted);
+  text-align: center;
+  margin-top: 6px;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+
+.t-bar-day {
+  font-variant-numeric: tabular-nums;
+  opacity: 0.65;
+}
+
+/* --- rank rows ------------------------------------------------------------ */
+
+.t-rank-head {
+  font-size: 11px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--cc-muted);
+  margin-bottom: 8px;
+}
+.t-rank-head-2 {
+  margin-top: 18px;
+}
+
+.t-row {
+  margin-bottom: 10px;
+}
+
+.t-row-top {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 13px;
+  margin-bottom: 4px;
+}
+
+.t-row-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--cc-text);
+}
+
+.t-row-out {
+  font-variant-numeric: tabular-nums;
+  color: var(--cc-text-2);
+}
+
+.t-row-meta {
+  font-variant-numeric: tabular-nums;
+  color: var(--cc-muted);
+  font-size: 12px;
+  min-width: 52px;
+  text-align: right;
+}
+
+.t-row-track {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--cc-surface-2);
+  overflow: hidden;
+}
+
+.t-row-fill {
+  height: 100%;
+  border-radius: 2px;
+  background: var(--cc-accent);
+  opacity: 0.75;
+}
+
+/* --- action queue --------------------------------------------------------- */
+
+.t-actions {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.t-action {
+  display: flex;
+  gap: 12px;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--cc-line);
+}
+.t-action:last-child {
+  border-bottom: none;
+}
+
+.t-action-mark {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-top: 7px;
+  flex: none;
+  background: var(--cc-idle);
+}
+.t-prio-high .t-action-mark {
+  background: var(--cc-bad);
+}
+.t-prio-med .t-action-mark {
+  background: var(--cc-warn);
+}
+.t-prio-low .t-action-mark {
+  background: var(--cc-idle);
+}
+
+.t-action-body {
+  min-width: 0;
+  flex: 1;
+}
+
+.t-action-title {
+  font-size: 15px;
+  line-height: 1.35;
+  color: var(--cc-text);
+}
+
+.t-action-sub {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 5px;
+  flex-wrap: wrap;
+}
+
+.t-due {
+  font-size: 11px;
+  color: var(--cc-muted);
+}
+
+.t-blocked {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--cc-bad);
+}
+
+/* Fine-grained scrollbar for the queue; iOS hides it anyway, this is for the
+   desktop browser you'll inevitably test in. */
+.t-panel.is-scroll .t-panel-body::-webkit-scrollbar {
+  width: 6px;
+}
+.t-panel.is-scroll .t-panel-body::-webkit-scrollbar-thumb {
+  background: var(--cc-line-strong);
+  border-radius: 3px;
+}

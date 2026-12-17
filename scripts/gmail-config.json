@@ -1,0 +1,6 @@
+{
+  "_comment": "Gmail search syntax. 'exclude' drops any thread whose subject or sender matches (case-insensitive substring).",
+  "query": "newer_than:4d (is:important OR is:unread) -in:sent -in:draft -in:chats -category:promotions -category:social",
+  "max": 12,
+  "exclude": []
+}

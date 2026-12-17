@@ -1,0 +1,9 @@
+{
+  "id": "command-center",
+  "name": "Command Center",
+  "version": "0.1.0",
+  "minAppVersion": "1.5.0",
+  "description": "A Claude Code command center: live project board, action queue, calendar, email highlights, skills launcher and feeds, rendered in a dedicated pane.",
+  "author": "Carson (softskyn)",
+  "isDesktopOnly": true
+}

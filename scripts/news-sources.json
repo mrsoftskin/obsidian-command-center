@@ -1,0 +1,232 @@
+{
+  "_comment": "Edit this file to tune your feed. tier 1 = must-read, 2 = worth a scan, 3 = downtime. 'q' entries become Google News searches (no API key). 'yt' entries are YouTube channels by @handle or UC id (resolved and cached automatically). 'rss' entries are direct feed URLs.",
+  "perSourceCap": 4,
+  "totalCap": 48,
+  "minVideos": 8,
+  "tiers": {
+    "1": {
+      "label": "Must-read",
+      "cap": 20,
+      "numbersBonus": true,
+      "keywords": [
+        "cap rate",
+        "rent growth",
+        "multifamily",
+        "NOI",
+        "agency debt",
+        "Fannie",
+        "Freddie",
+        "maturity wall",
+        "distress",
+        "rent comp",
+        "proptech",
+        "underwriting",
+        "LLM",
+        "document extraction",
+        "agent",
+        "RAG",
+        "OCR",
+        "Bedrock",
+        "Anthropic",
+        "Claude",
+        "eval",
+        "fine-tune",
+        "FP&A",
+        "SAFE",
+        "pre-seed",
+        "seed round",
+        "valuation",
+        "vertical SaaS",
+        "raise",
+        "funding"
+      ],
+      "sources": [
+        {
+          "name": "GlobeSt",
+          "q": "site:globest.com multifamily OR cap rates",
+          "category": "Real Estate"
+        },
+        {
+          "name": "The Real Deal",
+          "rss": "https://therealdeal.com/feed/",
+          "category": "Real Estate"
+        },
+        {
+          "name": "Bisnow",
+          "q": "multifamily OR \"cap rates\" OR \"rent growth\" site:bisnow.com",
+          "category": "Real Estate"
+        },
+        {
+          "name": "Multifamily",
+          "q": "multifamily cap rates OR rent growth OR NOI trends",
+          "category": "Real Estate"
+        },
+        {
+          "name": "Agency Debt",
+          "q": "Fannie Mae OR Freddie Mac multifamily agency debt",
+          "category": "Real Estate"
+        },
+        {
+          "name": "PropTech VC",
+          "q": "proptech funding round OR real estate technology raise",
+          "category": "Real Estate"
+        },
+        {
+          "name": "AI Docs",
+          "q": "LLM document extraction OR RAG financial documents OR OCR table parsing",
+          "category": "AI"
+        },
+        {
+          "name": "AWS Bedrock",
+          "rss": "https://aws.amazon.com/about-aws/whats-new/recent/feed/",
+          "category": "AI"
+        },
+        {
+          "name": "Latent Space",
+          "rss": "https://www.latent.space/feed",
+          "category": "AI"
+        },
+        {
+          "name": "Hacker News",
+          "rss": "https://hnrss.org/frontpage",
+          "category": "AI"
+        },
+        {
+          "name": "TechCrunch VC",
+          "rss": "https://techcrunch.com/category/venture/feed/",
+          "category": "Finance"
+        },
+        {
+          "name": "Fundraising",
+          "q": "pre-seed valuation trends OR SAFE terms startup OR micro-VC fintech",
+          "category": "Finance"
+        }
+      ]
+    },
+    "2": {
+      "label": "Worth a scan",
+      "cap": 12,
+      "keywords": [
+        "Fed",
+        "FOMC",
+        "treasury",
+        "CPI",
+        "SOFR",
+        "rates",
+        "inflation",
+        "Power BI",
+        "Excel",
+        "modeling",
+        "tire",
+        "auto aftermarket",
+        "roll-up",
+        "M&A",
+        "recruiting",
+        "internship",
+        "private equity",
+        "investment banking"
+      ],
+      "sources": [
+        {
+          "name": "Calculated Risk",
+          "rss": "https://www.calculatedriskblog.com/feeds/posts/default?alt=rss",
+          "category": "Finance"
+        },
+        {
+          "name": "Macro",
+          "q": "10-year treasury yield OR Fed decision OR CPI inflation report",
+          "category": "Finance"
+        },
+        {
+          "name": "CFO Dive",
+          "rss": "https://www.cfodive.com/feeds/news/",
+          "category": "Finance"
+        },
+        {
+          "name": "Tire / Aftermarket",
+          "q": "tire retail acquisition OR auto aftermarket consolidation OR Discount Tire",
+          "category": "Cars"
+        },
+        {
+          "name": "Power BI",
+          "q": "Power BI feature release OR Microsoft Fabric update",
+          "category": "Tech"
+        },
+        {
+          "name": "Recruiting",
+          "q": "investment banking recruiting timeline OR private equity on-cycle",
+          "category": "Finance"
+        }
+      ]
+    },
+    "3": {
+      "label": "Downtime",
+      "cap": 16,
+      "keywords": [
+        "BMW",
+        "E31",
+        "F32",
+        "B58",
+        "M4",
+        "golf",
+        "League of Legends",
+        "Destiny",
+        "RTX",
+        "ROG"
+      ],
+      "sources": [
+        {
+          "name": "BMW",
+          "q": "BMW B58 tuning OR BMW E31 OR BMW F32 aftermarket",
+          "category": "Cars"
+        },
+        {
+          "name": "Golf",
+          "q": "PGA Tour results OR new golf driver release",
+          "category": "Golf"
+        },
+        {
+          "name": "League of Legends",
+          "q": "League of Legends patch notes OR LoL esports",
+          "category": "Gaming"
+        },
+        {
+          "name": "Destiny 2",
+          "q": "Destiny 2 season OR Destiny 2 expansion",
+          "category": "Gaming"
+        },
+        {
+          "name": "Hardware",
+          "q": "RTX driver update OR ROG laptop review",
+          "category": "Tech"
+        },
+        {
+          "name": "Throttle House",
+          "yt": "@ThrottleHouse",
+          "category": "Cars"
+        },
+        {
+          "name": "Savagegeese",
+          "yt": "@savagegeese",
+          "category": "Cars"
+        },
+        {
+          "name": "Rick Shiels Golf",
+          "yt": "@RickShielsGolf",
+          "category": "Golf"
+        },
+        {
+          "name": "Good Good",
+          "yt": "@GoodGood",
+          "category": "Golf"
+        },
+        {
+          "name": "Linus Tech Tips",
+          "yt": "@LinusTechTips",
+          "category": "Tech"
+        }
+      ]
+    }
+  },
+  "_categories": "Each source carries a category; the News card filters on it. Add your own freely - the card derives the chip list from the data."
+}

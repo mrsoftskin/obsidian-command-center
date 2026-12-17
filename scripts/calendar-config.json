@@ -1,0 +1,11 @@
+{
+  "_comment": "Calendar API settings. excludeCalendars/excludeEvents are case-insensitive substring matches; matched calendars or event titles are skipped.",
+  "daysAhead": 14,
+  "maxEvents": 40,
+  "excludeCalendars": [
+    "holidays",
+    "birthdays",
+    "week numbers"
+  ],
+  "excludeEvents": []
+}

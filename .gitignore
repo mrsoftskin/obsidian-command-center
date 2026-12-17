@@ -1,0 +1,15 @@
+node_modules/
+*.log
+.DS_Store
+Thumbs.db
+
+# Tablet-view client bundle (built by `npm run tablet:build`).
+web/dist/
+
+# Never intended to be committed even if a script is ever pointed at this
+# folder by mistake — credentials live in %LOCALAPPDATA%, not here, but this
+# is a hard backstop.
+*credential*
+*secret*
+.env
+.env.*

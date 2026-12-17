@@ -1,0 +1,10 @@
+{
+  "tiles": [
+    { "id": "refresh", "label": "Refresh all", "description": "Re-read data files now", "icon": "refresh", "accent": "#4c8dff", "action": { "type": "refresh" } },
+    { "id": "sync", "label": "Sync vault", "description": "Run all refresh scripts", "icon": "bolt", "accent": "#35d6c6", "action": { "type": "script", "file": "refresh-all.ps1" } },
+    { "id": "cal", "label": "Refresh calendar", "description": "Google Calendar MCP", "icon": "calendar", "accent": "#eda100", "action": { "type": "script", "file": "refresh-calendar.ps1" } },
+    { "id": "mail", "label": "Refresh email", "description": "Gmail MCP", "icon": "mail", "accent": "#e87ba4", "action": { "type": "script", "file": "refresh-gmail.ps1" } },
+    { "id": "project", "label": "Open project", "description": "Project index", "icon": "folder", "accent": "#24c04a", "action": { "type": "open", "path": "Projects/Example/00 - Index" } },
+    { "id": "changelog", "label": "Changelog", "description": "Engineering log", "icon": "activity", "accent": "#4c8dff", "action": { "type": "open", "path": "Projects/Example/Engineering Changelog" } }
+  ]
+}

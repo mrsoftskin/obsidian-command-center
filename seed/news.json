@@ -1,0 +1,8 @@
+{
+  "generatedAt": "2026-07-23T14:30:00-04:00",
+  "items": [
+    { "title": "Sample signal — wire this to real RSS", "source": "Command Center", "url": "https://github.com/handrovermeulen/Obsidian-Dashboard", "date": "2026-07-23T13:00:00-04:00", "summary": "Edit scripts/refresh-news.ps1 to pull your own feeds (multifamily, proptech, markets) and write news.json." },
+    { "title": "How the data flow works", "source": "Docs", "url": "https://github.com/handrovermeulen/Obsidian-Dashboard", "date": "2026-07-23T12:00:00-04:00", "summary": "Refresh script fires claude -p, Claude queries a tool via MCP, writes JSON, the plugin reads JSON, the card renders it." },
+    { "title": "Add your own tiles", "source": "Skills", "date": "2026-07-23T11:00:00-04:00", "summary": "The Skills card reads skills.json. Each tile can run a script, an Obsidian command, open a note, or a URL." }
+  ]
+}

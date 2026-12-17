@@ -1,0 +1,11 @@
+{
+  "_comment": "Local Ollama settings for the Command Center. Nothing here leaves this machine. 'model' is preferred; the first entry that is actually pulled wins, so a faster build switches the pipeline over with no edit here.",
+  "enabled": true,
+  "host": "http://127.0.0.1:11434",
+  "model": "qwen2.5-coder:14b-instruct-q4_K_M",
+  "modelFallbacks": ["qwen2.5-coder:14b-instruct-q8_0"],
+  "numCtx": 8192,
+  "temperature": 0.2,
+  "timeoutMs": 180000,
+  "cacheTtlHours": 20
+}

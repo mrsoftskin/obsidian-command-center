@@ -1,0 +1,26 @@
+{
+  "name": "obsidian-command-center",
+  "version": "0.1.0",
+  "description": "Claude Code command center dashboard for Obsidian",
+  "type": "module",
+  "scripts": {
+    "dev": "node esbuild.config.mjs",
+    "build": "node esbuild.config.mjs production",
+    "typecheck": "tsc --noEmit",
+    "tablet": "node esbuild.web.mjs && node web/server.mjs",
+    "tablet:build": "node esbuild.web.mjs",
+    "tablet:watch": "node esbuild.web.mjs watch"
+  },
+  "author": "Carson (softskyn)",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "builtin-modules": "^4.0.0",
+    "esbuild": "^0.24.2",
+    "obsidian": "^1.7.2",
+    "typescript": "^5.7.2"
+  },
+  "dependencies": {
+    "preact": "^10.25.4"
+  }
+}
